@@ -1,7 +1,7 @@
 interface:
   display_name: "Battle Memory"
-  short_description: "Store, refine, organize memory"
-  default_prompt: "Use $battle-memory to initialize AGENTS.md/CLAUDE.md when requested, or proactively read needed .memory/project-doc context, distill task dialogue, store searchable memory, and organize/compress/archive existing memory on cleanup requests."
+  short_description: "Recall, save, and organize project memory"
+  default_prompt: "Use $battle-memory to summarize the current implementation, key decisions, and pending checks for a handoff."
 
 policy:
   allow_implicit_invocation: true

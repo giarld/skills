@@ -6,7 +6,7 @@ Reusable agent skills and helper scripts for common automation workflows.
 
 | Skill | Purpose | Entry Files | Install |
 | --- | --- | --- | --- |
-| `battle-memory` | Store, distill, refine, and compress project task memory with redaction safeguards | `battle-memory/SKILL.md` | `npx skills add https://github.com/giarld/skills --skill battle-memory` |
+| `battle-memory` | Recall project context, save durable decisions, and maintain `.memory/` records | `battle-memory/SKILL.md` | `npx skills add https://github.com/giarld/skills --skill battle-memory` |
 | `bilibili-video` | Fetch Bilibili metadata, hot comments, videos, and cover images | `bilibili-video/SKILL.md` | `npx skills add https://github.com/giarld/skills --skill bilibili-video` |
 | `chrome-devtools` | Use Chrome DevTools via MCP for browser automation, debugging, network inspection, and performance analysis | `chrome-devtools/SKILL.md` | `npx skills add https://github.com/giarld/skills --skill chrome-devtools` |
 | `imagegen-openai` | Generate and edit images through OpenAI or a compatible API, with streaming and batch support | `imagegen-openai/SKILL.md` | `npx skills add https://github.com/giarld/skills --skill imagegen-openai` |
@@ -19,7 +19,7 @@ Reusable agent skills and helper scripts for common automation workflows.
 
 ### `battle-memory`
 
-Store AI Agent task output and task-relevant dialogue as durable project memory.
+Resume work from project memory and keep handoffs grounded in current code, decisions, and verification results.
 
 - Install:
 
@@ -30,21 +30,15 @@ npx skills add https://github.com/giarld/skills --skill battle-memory
 - Entry files:
   - `battle-memory/SKILL.md`
   - `battle-memory/agents/openai.yaml`
-- Features:
-  - initialize project-level `AGENTS.md` and `CLAUDE.md` guidance with `$battle-memory init`
-  - perform relevance-first `.memory/` and project-doc context intake
-  - distill important task dialogue without storing raw chat logs
-  - create or update searchable task memory after durable project work
-  - refine, compress, consolidate, or supersede existing memory records
-  - redact secrets, credentials, private personal data, and raw confidential values
-- Invocation:
-  - may be enabled implicitly by project instructions such as `AGENTS.md`
-  - can also be invoked explicitly through `$battle-memory`
 
-Typical use case:
+Invoke `$battle-memory` directly or enable it through project instructions. Questions, reviews, and chat summaries are read-only by default. After project changes, the skill saves new durable facts in the closest active record. It keeps pending decisions separate from verified behavior and omits sensitive values and raw conversations.
+
+Use [initialization](battle-memory/references/initialization.md) to configure project guidance and [refinement](battle-memory/references/refinement.md) to consolidate or archive records on request. The [behavior checks](battle-memory/tests/scenarios.md) cover read-only requests, scoped writes, redaction, and repeat runs.
 
 ```text
-Use $battle-memory to continue a feature from prior project memory, complete the work, and store a redacted continuation note.
+Use $battle-memory to summarize payment retries and pending checks for a handoff.
+Use $battle-memory to continue the configuration fix and verify the new defaults.
+Use $battle-memory to compress .memory/payments/ and preserve outstanding decisions.
 Use $battle-memory init to add Battle Memory auto-loading guidance to AGENTS.md and CLAUDE.md.
 ```
 
@@ -240,7 +234,9 @@ Set `VIDEOGEN_H3_API_KEY` in the execution environment for live requests. Option
 |-- README.md
 |-- battle-memory/
 |   |-- SKILL.md
-|   `-- agents/
+|   |-- agents/
+|   |-- references/
+|   `-- tests/
 |-- bilibili-video/
 |   |-- SKILL.md
 |   `-- scripts/
